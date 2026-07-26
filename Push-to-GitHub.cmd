@@ -11,8 +11,7 @@ if not exist "%FULL_GIT%" (
 )
 
 echo Connecting to GitHub...
-"%FULL_GIT%" config --local credential.helper manager
-"%FULL_GIT%" push -u origin main
+"%FULL_GIT%" -c safe.directory="%CD%" -c credential.helper=manager push -u origin main
 if errorlevel 1 (
   echo.
   echo Upload failed. Complete the GitHub sign-in window and run this file again.
